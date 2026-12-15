@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adaptación Basada en Ecosistemas en Hábitats Sociales en Argentina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --h2-floor: 0px;
+      font-family: 'Nunito', Arial, sans-serif;
+      background: #FFFFFF;
+      color: #002625;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      padding: clamp(8px, 1.5vw, 20px) 4%;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 auto;
+      max-width: 1300px;
+      /* Observed theme Heading 2: 22.8px mobile, 32.8px desktop.
+         Target 150% of the measured Heading 2 sizes: 34.2px and 49.2px.
+         Reaches 49.2px at an 890px iframe width. */
+      font-size: max(clamp(34.2px, calc(22.5px + 3vw), 49.2px), var(--h2-floor));
+      font-weight: 700;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    @media (max-width: 480px) {
+      main { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="chapter-title">Adaptación Basada en Ecosistemas en Hábitats Sociales en Argentina</h1>
+  </main>
+  <script>
+    // Optional: pass a URL-encoded title using ?title=...
+    const params = new URLSearchParams(location.search);
+    const title = params.get('title');
+    // Optional: ?h2max=40 sets a floor 50% above the largest
+    // measured Heading 2 font size (in CSS pixels) across devices.
+    const h2max = Number(params.get('h2max'));
+    if (Number.isFinite(h2max) && h2max > 0) {
+      document.documentElement.style.setProperty('--h2-floor', `${h2max * 1.5}px`);
+    }
+    if (title && title.trim()) {
+      document.getElementById('chapter-title').textContent = title.trim();
+      document.title = title.trim();
+    }
+  </script>
+</body>
+</html>
