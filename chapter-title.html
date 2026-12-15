@@ -33,10 +33,10 @@
       text-wrap: balance;
     }
     @media (max-width: 480px) {
-      main { padding-inline: 12px; }
+      main { padding: 0 12px; }
       h1 {
         max-width: 100%;
-        line-height: 1.15;
+        line-height: 1.12;
       }
     }
     /* Compact spacing for wide desktop embeds only. */
@@ -46,16 +46,9 @@
         padding-bottom: 6px;
       }
     }
-    /* Hide the internal desktop scrollbar without disabling scrolling.
-       Narrow mobile embeds retain their existing scrolling behavior. */
-    @media screen and (min-width: 768px) {
-      html, body {
-        scrollbar-width: none;
-      }
-      html::-webkit-scrollbar, body::-webkit-scrollbar {
-        display: none;
-      }
-    }
+    /* Hide scrollbar chrome at every width without disabling scrolling. */
+    html, body { scrollbar-width: none; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body>
