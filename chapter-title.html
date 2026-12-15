@@ -23,18 +23,21 @@
     }
     h1 {
       margin: 0 auto;
-      max-width: 1300px;
-      /* Observed theme Heading 2: 22.8px mobile, 32.8px desktop.
-         Target 150% of the measured Heading 2 sizes: 34.2px and 49.2px.
-         Reaches 49.2px at an 890px iframe width. */
-      font-size: max(clamp(34.2px, calc(22.5px + 3vw), 49.2px), var(--h2-floor));
+      max-width: 1120px;
+      /* Mobile stays at 34.2px.
+         Desktop is intentionally larger than before to better match the image-based title. */
+      font-size: max(clamp(34.2px, calc(20px + 3.9vw), 64px), var(--h2-floor));
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.12;
       overflow-wrap: anywhere;
       text-wrap: balance;
     }
     @media (max-width: 480px) {
       main { padding-inline: 12px; }
+      h1 {
+        max-width: 100%;
+        line-height: 1.15;
+      }
     }
   </style>
 </head>
@@ -43,11 +46,8 @@
     <h1 id="chapter-title">Adaptación Basada en Ecosistemas en Hábitats Sociales en Argentina</h1>
   </main>
   <script>
-    // Optional: pass a URL-encoded title using ?title=...
     const params = new URLSearchParams(location.search);
     const title = params.get('title');
-    // Optional: ?h2max=40 sets a floor 50% above the largest
-    // measured Heading 2 font size (in CSS pixels) across devices.
     const h2max = Number(params.get('h2max'));
     if (Number.isFinite(h2max) && h2max > 0) {
       document.documentElement.style.setProperty('--h2-floor', `${h2max * 1.5}px`);
